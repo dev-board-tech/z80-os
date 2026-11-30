@@ -51,8 +51,8 @@ contextSwitch:
 
 	; Save the SP into the thread context
 	ld ix, (KERNEL_THREAD_PTR)
-	ld (ix + APP_SP + 0), h
-	ld (ix + APP_SP + 1), l
+	ld (ix + APP_SP + 1), h
+	ld (ix + APP_SP + 0), l
 	ld hl, (KERNEL_THREAD_PTR)
 	
 	; Add the thread context len to the pointer
@@ -74,8 +74,8 @@ contextSwitch:
 contextSwitch_NotEndOfTable:
 
 	; DE has the next thread context pointer
-	ld h, (ix + APP_SP + 0)
-	ld l, (ix + APP_SP + 1)
+	ld h, (ix + APP_SP + 1)
+	ld l, (ix + APP_SP + 0)
 	ld sp, hl
 	
 	; Restore registry for next thread

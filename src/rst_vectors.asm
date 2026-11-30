@@ -11,15 +11,17 @@ rst_vector_0:
     nop
     nop
     nop
-    nop
+    RST 0
 entryFromBootLoader:
 rst_vector_8:
-    call set_Mmu
     nop
     nop
     nop
     nop
-    rst 0
+    nop
+    nop
+    nop
+    nop
 rst_vector_10:
     reti ; 2bytes
     nop
@@ -109,10 +111,6 @@ rst_vector_38:
     nop
 nmi_vector:
     jp contextSwitch
-set_Mmu:
-    MMU_SET_ADDR(MMU_RAM_ADDR, IO_MMU_BANK_0)
-    ret
-
     ; Assert that these reset vectors are at the right place
     ASSERT(rst_vector_0  = 0x00)
     ASSERT(rst_vector_8  = 0x08)
